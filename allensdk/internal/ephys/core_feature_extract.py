@@ -100,12 +100,8 @@ def update_output_sweep_features(cell_features, sweep_features, sweep_index):
         if pd is not None:
             sweep['peak_deflection'] = pd[0]
         
-    # update num_spikes
-    for sweep_num in sweep_features:
-        num_spikes = len(sweep_features[sweep_num]['spikes'])
-        if num_spikes == 0:
-            num_spikes = None
-        sweep_index[sweep_num]['num_spikes'] = num_spikes
+    for sweep_num, features in sweep_features.items():
+        sweep_index[sweep_num]['num_spikes'] = len(features['spikes'])
 
 
 def nan_get(obj, key):

@@ -1,7 +1,22 @@
-from allensdk.internal.ephys.core_feature_extract import ( find_stim_start, 
-                                                           filter_sweeps,
-                                                           find_coarse_long_square_amp_delta,
-                                                           nan_get )
+from allensdk.internal.ephys.core_feature_extract import (
+    find_stim_start,
+    filter_sweeps,
+    find_coarse_long_square_amp_delta,
+    nan_get,
+    update_output_sweep_features,
+)
+
+
+def test_update_output_sweep_spike_counts():
+    sweep_features = {1: {"spikes": []}, 2: {"spikes": [{}, {}]}}
+    sweep_index = {1: {}, 2: {}, 3: {}}
+
+    update_output_sweep_features({}, sweep_features, sweep_index)
+
+    assert sweep_index[1]["num_spikes"] == 0
+    assert sweep_index[2]["num_spikes"] == 2
+    assert "num_spikes" not in sweep_index[3]
+
 
 def test_find_stim_start():
     a = [0,0,0,1,1,1,0,0,0]
